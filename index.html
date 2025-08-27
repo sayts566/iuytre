@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Крестики-Нолики: Умная Битва</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Принудительные стили для игрового поля - исправляем наложение клеток */
+        #board {
+            display: grid !important;
+            grid-template-columns: repeat(3, 1fr) !important;
+            grid-template-rows: repeat(3, 1fr) !important;
+            gap: 12px !important;
+            width: 100% !important;
+            max-width: 420px !important;
+            margin: 0 auto !important;
+            aspect-ratio: 1/1 !important;
+        }
+        
+        .cell {
+            aspect-ratio: 1/1 !important;
+            display: grid !important;
+            place-items: center !important;
+            border-radius: 16px !important;
+            background: linear-gradient(145deg, rgba(255,255,255,0.15), rgba(255,255,255,0.03)) !important;
+            border: 1px solid rgba(255,255,255,0.2) !important;
+            font-size: clamp(32px, 8vw, 56px) !important;
+            font-weight: 800 !important;
+            cursor: pointer !important;
+            user-select: none !important;
+            min-height: 60px !important;
+            min-width: 60px !important;
+            max-width: 100% !important;
+            max-height: 100% !important;
+            box-sizing: border-box !important;
+        }
+    </style>
+    <!-- Yandex Games SDK -->
+    <script async src="/sdk.js"></script>
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <div class="brand">Крестики-Нолики: Умная Битва</div>
+            <div class="coins"><span class="coin-icon">●</span><span id="coinsValue">0</span></div>
+            <div class="actions">
+                <span id="playerName" style="margin-right:8px;"></span>
+                <button id="authBtn" class="btn secondary">Войти</button>
+            </div>
+        </header>
+
+        <main class="content">
+            <section id="startMenu" class="start-menu">
+                <div class="menu-content">
+                    <h1 class="game-title">Крестики-Нолики: Умная Битва</h1>
+                    <p class="game-subtitle">Красиво, просто и с призами</p>
+                    <div class="actions">
+                        <button id="startGameBtn" class="btn primary big">Играть</button>
+                        <button id="openShopBtn" class="btn secondary">Магазин</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="gameSection" style="display:none;">
+                <div class="controls">
+                    <div class="mode-group" style="display:flex; gap:8px;">
+                        <button class="btn" data-mode="ai-medium">Средний ИИ</button>
+                        <button class="btn" data-mode="ai-hard">Сильный ИИ</button>
+                        <button class="btn" data-mode="pvp">1 на 1</button>
+                    </div>
+                    <div class="actions">
+                        <button id="resetBtn" class="btn">Сброс</button>
+                        <button id="shopBtn" class="btn">Магазин</button>
+                        <button id="rewardBtn" class="btn secondary" title="Посмотреть рекламу и получить 10 монет">Смотреть рекламу (+10 монет)</button>
+
+                        <button id="pauseBtn" class="btn secondary" title="Пауза">⏸</button>
+                        <button id="backToMenuBtn" class="btn secondary">В меню</button>
+                    </div>
+                </div>
+
+                <div id="statusText" class="status">Ход: X</div>
+                <div id="board" class="board theme-default"></div>
+            </section>
+
+            <!-- Пауза -->
+            <div id="pauseOverlay" class="pause-overlay" style="display:none;">
+                <div class="pause-content">
+                    <h2>Пауза</h2>
+                    <button id="resumeBtn" class="btn primary">Продолжить</button>
+                    <button id="pauseToMenuBtn" class="btn secondary">В меню</button>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <span>Удачной игры!</span>
+        </footer>
+    </div>
+
+    <!-- Магазин -->
+    <div id="shopModal" class="modal" aria-hidden="true">
+        <div class="modal-backdrop" data-close></div>
+        <div class="modal-window">
+            <div class="modal-header">
+                <div class="shop-title">Магазин</div>
+                <button class="icon-btn" data-close>Закрыть</button>
+            </div>
+            <div class="modal-content">
+                <div class="shop-grid" id="shopPieces"></div>
+                <div class="shop-grid" id="shopBoards"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // На случай, если скрипт подключён в <head>, ждём готовности DOM
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', function(){});
+        }
+    </script>
+</body>
+</html>
+
+
